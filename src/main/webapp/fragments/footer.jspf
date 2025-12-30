@@ -1,0 +1,17 @@
+<%--
+    Footer Fragment (JSPF)
+
+    This is a JSP fragment that provides a consistent footer across all pages.
+
+    Usage: <%@ include file="/fragments/footer.jspf" %>
+--%>
+        </div> <!-- End .content -->
+    </div> <!-- End .container -->
+
+    <footer class="footer">
+        <p>&copy; <%= new java.util.Date().getYear() + 1900 %> Servlet JSP Tutorial. Educational Project.</p>
+        <p>Session ID: <%= session.getId().substring(0, 8) %>...</p>
+    </footer>
+
+</body>
+</html>

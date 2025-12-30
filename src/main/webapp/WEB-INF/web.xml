@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Servlet JSP Tutorial Web Application</display-name>
+    <description>
+        A comprehensive Java web application demonstrating Servlet and JSP fundamentals
+        including page rendering, session management, JSTL tags, database connectivity
+        with HyperSQL, file uploads, URL filtering, and security constraints.
+    </description>
+
+    <!-- Welcome File List -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ==================== SERVLET DEFINITIONS ==================== -->
+
+    <!-- Our Basic Servlet -->
+    <servlet>
+        <servlet-name>ourServlet</servlet-name>
+        <servlet-class>servlet.jsp.tutorial.com.OurServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ourServlet</servlet-name>
+        <url-pattern>/ourServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Login Servlet -->
+    <servlet>
+        <servlet-name>loginServlet</servlet-name>
+        <servlet-class>servlet.jsp.tutorial.com.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>loginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Login Last JSP (as servlet) -->
+    <servlet>
+        <servlet-name>loginLast</servlet-name>
+        <jsp-file>/loginLast.jsp</jsp-file>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>loginLast</servlet-name>
+        <url-pattern>/loginLast</url-pattern>
+    </servlet-mapping>
+
+    <!-- Upload Files Servlet (also configured via annotation) -->
+    <servlet>
+        <servlet-name>uploadFilesServlet</servlet-name>
+        <servlet-class>servlet.jsp.tutorial.com.UploadFilesServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size>         <!-- 10MB -->
+            <max-request-size>52428800</max-request-size>   <!-- 50MB -->
+            <file-size-threshold>1048576</file-size-threshold> <!-- 1MB -->
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>uploadFilesServlet</servlet-name>
+        <url-pattern>/uploadFiles</url-pattern>
+    </servlet-mapping>
+
+    <!-- ==================== FILTER DEFINITIONS ==================== -->
+
+    <!-- URL Filter for Admin Area -->
+    <!-- Note: Commented out to allow normal admin access; uncomment to enable URL rewriting -->
+    <!--
+    <filter>
+        <filter-name>urlFilter</filter-name>
+        <filter-class>servlet.jsp.tutorial.com.URLFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>urlFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    -->
+
+    <!-- ==================== SESSION CONFIGURATION ==================== -->
+
+    <session-config>
+        <session-timeout>30</session-timeout> <!-- 30 minutes -->
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure> <!-- Set to true for HTTPS -->
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ==================== SECURITY CONSTRAINTS ==================== -->
+    <!-- Note: Form-based security requires Tomcat realm configuration -->
+    <!-- Uncomment below sections to enable form-based authentication -->
+
+    <!--
+    <security-constraint>
+        <display-name>Admin Area Protection</display-name>
+        <web-resource-collection>
+            <web-resource-name>Admin Area</web-resource-name>
+            <description>Protected admin resources</description>
+            <url-pattern>/admin/*</url-pattern>
+            <http-method>GET</http-method>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <description>Only admins can access</description>
+            <role-name>admin</role-name>
+        </auth-constraint>
+        <user-data-constraint>
+            <transport-guarantee>NONE</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <form-login-config>
+            <form-login-page>/login.jsp</form-login-page>
+            <form-error-page>/error.jsp</form-error-page>
+        </form-login-config>
+    </login-config>
+
+    <security-role>
+        <description>Administrator role</description>
+        <role-name>admin</role-name>
+    </security-role>
+    -->
+
+    <!-- ==================== ERROR PAGES ==================== -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/error.jsp</location>
+    </error-page>
+
+</web-app>
